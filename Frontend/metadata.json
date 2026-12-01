@@ -1,0 +1,6 @@
+{
+  "name": "Migration - AI Migration Platform",
+  "description": "Enterprise platform migrating TIBCO Spotfire dashboards to Microsoft Power BI with automated validation, metric parity checks, and human certification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

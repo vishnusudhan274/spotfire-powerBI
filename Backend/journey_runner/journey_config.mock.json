@@ -1,0 +1,169 @@
+{
+  "report_url": "https://app.powerbi.com/groups/me/reports/8a7ea47a-6351-4d7b-8eb1-2b1b057a77b0/ReportSection?experience=power-bi",
+  "settle_ms": 3000,
+
+  "journey": {
+    "id": "journey-product-region-validation",
+    "name": "Product and Region Revenue Validation",
+    "persona": "Sales Analyst"
+  },
+
+  "steps": [
+    {
+      "step_number": 1,
+      "action_type": "navigate",
+      "requested_action": "Open the Opportunity Overview report",
+
+      "state_read": {
+        "by": "role",
+        "role": "combobox",
+        "value": "Product Code",
+        "exact": true
+      },
+
+      "metrics": [
+        {
+          "metric_id": "opportunity_revenue",
+          "read": {
+            "by": "css",
+            "value": "svg[aria-label*='Opportunity Revenue']"
+          },
+          "value_regex": "\\$?\\s*([0-9,]+(?:\\.\\d+)?)"
+        },
+        {
+          "metric_id": "opportunity_count",
+          "read": {
+            "by": "css",
+            "value": "svg[aria-label*='Opportunity Count']"
+          },
+          "value_regex": "([0-9,]+(?:\\.\\d+)?)"
+        }
+      ]
+    },
+
+    {
+      "step_number": 2,
+      "action_type": "select_filter",
+      "requested_action": "Open Product Code filter",
+
+      "action": {
+        "op": "click",
+        "target": {
+          "by": "role",
+          "role": "combobox",
+          "value": "Product Code",
+          "exact": true
+        }
+      },
+
+      "state_read": {
+        "by": "role",
+        "role": "combobox",
+        "value": "Product Code",
+        "exact": true
+      },
+
+      "metrics": [
+        {
+          "metric_id": "opportunity_revenue",
+          "read": {
+            "by": "css",
+            "value": "svg[aria-label*='Opportunity Revenue']"
+          },
+          "value_regex": "\\$?\\s*([0-9,]+(?:\\.\\d+)?)"
+        },
+        {
+          "metric_id": "opportunity_count",
+          "read": {
+            "by": "css",
+            "value": "svg[aria-label*='Opportunity Count']"
+          },
+          "value_regex": "([0-9,]+(?:\\.\\d+)?)"
+        }
+      ]
+    },
+
+    {
+      "step_number": 3,
+      "action_type": "select_filter",
+      "requested_action": "Apply Product Code = Aqua",
+
+      "action": {
+        "op": "click",
+        "target": {
+          "by": "text",
+          "value": "Aqua",
+          "exact": true
+        }
+      },
+
+      "state_read": {
+        "by": "role",
+        "role": "combobox",
+        "value": "Product Code",
+        "exact": true
+      },
+
+      "metrics": [
+        {
+          "metric_id": "opportunity_revenue",
+          "read": {
+            "by": "css",
+            "value": "svg[aria-label*='Opportunity Revenue']"
+          },
+          "value_regex": "\\$?\\s*([0-9,]+(?:\\.\\d+)?)"
+        },
+        {
+          "metric_id": "opportunity_count",
+          "read": {
+            "by": "css",
+            "value": "svg[aria-label*='Opportunity Count']"
+          },
+          "value_regex": "([0-9,]+(?:\\.\\d+)?)"
+        }
+      ]
+    },
+
+    {
+      "step_number": 4,
+      "action_type": "select_visual",
+      "requested_action": "Select Region = Central",
+
+      "action": {
+        "op": "click",
+        "target": {
+          "by": "role",
+          "role": "treeitem",
+          "value": "Region Central",
+          "exact": false
+        }
+      },
+
+      "state_read": {
+        "by": "role",
+        "role": "treeitem",
+        "value": "Region Central",
+        "exact": false
+      },
+
+      "metrics": [
+        {
+          "metric_id": "opportunity_revenue",
+          "read": {
+            "by": "css",
+            "value": "svg[aria-label*='Opportunity Revenue']"
+          },
+          "value_regex": "\\$?\\s*([0-9,]+(?:\\.\\d+)?)"
+        },
+        {
+          "metric_id": "opportunity_count",
+          "read": {
+            "by": "css",
+            "value": "svg[aria-label*='Opportunity Count']"
+          },
+          "value_regex": "([0-9,]+(?:\\.\\d+)?)"
+        }
+      ]
+    }
+  ]
+}

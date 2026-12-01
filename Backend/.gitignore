@@ -1,0 +1,55 @@
+# ==============================================================================
+# Backend Environment & Secrets
+# ==============================================================================
+.env
+.env.*
+!.env.example
+
+# ==============================================================================
+# Python & Virtual Environments
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ==============================================================================
+# Local Database, Runtime Stores & DXP Artifacts
+# ==============================================================================
+*.sqlite
+*.sqlite3
+*.db
+source_data/
+source_store/
+spotfire_inbox/
+spotfire_outbox/
+desktop_runs/
+journey_oracle_store/
+run_oracle_store/
+oracle_store/
+journey_def_store/
+
+*.dxp
+*.sbdf
+*.pbix
+*.pbit
+
+# ==============================================================================
+# Operating System & IDE
+# ==============================================================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+scratch/

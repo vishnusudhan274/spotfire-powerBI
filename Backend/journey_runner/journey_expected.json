@@ -1,0 +1,156 @@
+{
+  "run_id": "run-journey-mock-001",
+  "journey_id": "journey-product-region-validation",
+  "name": "Product and Region Revenue Validation",
+  "persona": "Sales Analyst",
+  "steps": [
+    {
+      "step_number": 1,
+      "action_type": "navigate",
+      "requested_action": "Open the Opportunity Overview report",
+      "role": "approved_viewer",
+      "expected_state": "Abbas",
+      "metrics": [
+        {
+          "metric_id": "opportunity_revenue",
+          "metric_name": "Opportunity Revenue",
+          "category": "Revenue",
+          "kind": "MEASURE",
+          "unit": "USD_M",
+          "filter_state": "All",
+          "spotfire_value": "95.6",
+          "oracle_value": "95.6",
+          "tolerance_pct": "0",
+          "absolute_tolerance": "0",
+          "approval_ref": "ORACLE-JOURNEY-001",
+          "oracle_version": 1
+        },
+        {
+          "metric_id": "opportunity_count",
+          "metric_name": "Opportunity Count",
+          "category": "Count",
+          "kind": "COUNT",
+          "unit": "COUNT",
+          "filter_state": "All",
+          "spotfire_value": "20",
+          "oracle_value": "20",
+          "tolerance_pct": "0",
+          "absolute_tolerance": "0",
+          "approval_ref": "ORACLE-JOURNEY-001",
+          "oracle_version": 1
+        }
+      ]
+    },
+    {
+      "step_number": 2,
+      "action_type": "select_filter",
+      "requested_action": "Open Product Code filter",
+      "role": "approved_viewer",
+      "expected_state": "Abbas",
+      "metrics": [
+        {
+          "metric_id": "opportunity_revenue",
+          "metric_name": "Opportunity Revenue",
+          "category": "Revenue",
+          "kind": "MEASURE",
+          "unit": "USD_M",
+          "filter_state": "Product Code filter opened",
+          "spotfire_value": "95.6",
+          "oracle_value": "95.6",
+          "tolerance_pct": "0",
+          "absolute_tolerance": "0",
+          "approval_ref": "ORACLE-JOURNEY-001",
+          "oracle_version": 1
+        },
+        {
+          "metric_id": "opportunity_count",
+          "metric_name": "Opportunity Count",
+          "category": "Count",
+          "kind": "COUNT",
+          "unit": "COUNT",
+          "filter_state": "Product Code filter opened",
+          "spotfire_value": "20",
+          "oracle_value": "20",
+          "tolerance_pct": "0",
+          "absolute_tolerance": "0",
+          "approval_ref": "ORACLE-JOURNEY-001",
+          "oracle_version": 1
+        }
+      ]
+    },
+    {
+      "step_number": 3,
+      "action_type": "select_filter",
+      "requested_action": "Apply Product Code = Aqua",
+      "role": "approved_viewer",
+      "expected_state": "Aqua",
+      "metrics": [
+        {
+          "metric_id": "opportunity_revenue",
+          "metric_name": "Opportunity Revenue",
+          "category": "Revenue",
+          "kind": "MEASURE",
+          "unit": "USD_M",
+          "filter_state": "Product Code = Aqua",
+          "spotfire_value": "118.35",
+          "oracle_value": "118.35",
+          "tolerance_pct": "0",
+          "absolute_tolerance": "0",
+          "approval_ref": "ORACLE-JOURNEY-001",
+          "oracle_version": 1
+        },
+        {
+          "metric_id": "opportunity_count",
+          "metric_name": "Opportunity Count",
+          "category": "Count",
+          "kind": "COUNT",
+          "unit": "COUNT",
+          "filter_state": "Product Code = Aqua",
+          "spotfire_value": "24",
+          "oracle_value": "24",
+          "tolerance_pct": "0",
+          "absolute_tolerance": "0",
+          "approval_ref": "ORACLE-JOURNEY-001",
+          "oracle_version": 1
+        }
+      ]
+    },
+    {
+      "step_number": 4,
+      "action_type": "select_visual",
+      "requested_action": "Select Region = Central",
+      "role": "approved_viewer",
+      "expected_state": "Region Central. Opportunity Count 11.",
+      "metrics": [
+        {
+          "metric_id": "opportunity_revenue",
+          "metric_name": "Opportunity Revenue",
+          "category": "Revenue",
+          "kind": "MEASURE",
+          "unit": "USD_M",
+          "filter_state": "Product Code = Aqua; Region = Central",
+          "spotfire_value": "48.62",
+          "oracle_value": "48.62",
+          "tolerance_pct": "0",
+          "absolute_tolerance": "0",
+          "approval_ref": "ORACLE-JOURNEY-001",
+          "oracle_version": 1
+        },
+        {
+          "metric_id": "opportunity_count",
+          "metric_name": "Opportunity Count",
+          "category": "Count",
+          "kind": "COUNT",
+          "unit": "COUNT",
+          "filter_state": "Product Code = Aqua; Region = Central",
+          "spotfire_value": "11",
+          "oracle_value": "11",
+          "tolerance_pct": "0",
+          "absolute_tolerance": "0",
+          "approval_ref": "ORACLE-JOURNEY-001",
+          "oracle_version": 1
+        }
+      ]
+    }
+  ]
+}

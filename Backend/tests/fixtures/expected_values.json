@@ -1,0 +1,52 @@
+{
+  "Total Sales": 30166.64,
+  "Total Profit": 3624.17,
+  "Profit Ratio": 0.120138,
+  "Sales by Region (= Regional Sales FIXED)": {
+    "Central": 6775.3,
+    "East": 7252.78,
+    "South": 9805.71,
+    "West": 6332.85
+  },
+  "Sales by Region, Segment=Consumer (Sales by Region sheet)": {
+    "Central": 3059.25,
+    "East": 3660.57,
+    "South": 1428.16,
+    "West": 3516.54
+  },
+  "Avg Order Sales by Region (INCLUDE Order ID)": {
+    "Central": 483.95,
+    "East": 483.52,
+    "South": 516.09,
+    "West": 527.74
+  },
+  "Sales Share of Grand Total by Region (EXCLUDE Region)": {
+    "Central": 0.224596,
+    "East": 0.240424,
+    "South": 0.325051,
+    "West": 0.209929
+  },
+  "Top 2 Regions by Sales (Top N Flag, Top N = 2)": [
+    "South",
+    "East"
+  ],
+  "Profit by Month": {
+    "2025-01": 18.47,
+    "2025-02": 839.3,
+    "2025-03": 560.62,
+    "2025-04": 497.31,
+    "2025-05": 211.05,
+    "2025-06": 359.47,
+    "2025-07": 635.94,
+    "2025-08": 409.42,
+    "2025-09": 249.19,
+    "2025-10": -177.5,
+    "2025-11": 141.61,
+    "2025-12": -120.71
+  },
+  "Sales by Category": {
+    "Furniture": 12437.07,
+    "Office Supplies": 2482.94,
+    "Technology": 15246.63
+  }
+}

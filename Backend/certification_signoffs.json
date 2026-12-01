@@ -1,0 +1,12 @@
+{
+  "proj-global-fin|app-fx-exposure|run-app-fx-exposure-89d559e7|discover": {
+    "gateId": "discover",
+    "signedBy": "lakshna",
+    "role": "reviewer",
+    "comment": "reviewed",
+    "signedAt": "2026-11-02T10:42:57+00:00",
+    "gateStatus": "PASS",
+    "scorePct": 100.0,
+    "_idempotencyKey": "4479ad74-97e6-4a0f-a0ef-bf899b528f09"
+  }
+}

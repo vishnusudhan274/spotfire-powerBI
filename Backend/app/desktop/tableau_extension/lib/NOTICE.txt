@@ -1,0 +1,3 @@
+tableau.extensions.1.latest.min.js is the Tableau Extensions API library
+(https://github.com/tableau/extensions-api), licensed under the Apache License 2.0.
+Copyright Tableau Software. Unmodified copy.

@@ -1,0 +1,43 @@
+{
+  "run_id": "run-app-fx-exposure-9dea9f0e",
+  "journey_id": "journey-run-app-fx-exposure-9dea9f0e",
+  "name": "Power BI Desktop journey replay (DAX semantic check)",
+  "persona": "analyst",
+  "steps": [
+    {
+      "step_number": 1,
+      "action_type": "navigate",
+      "requested_action": "[Temperature gravity under ground] Open the report (no filters)",
+      "role": "analyst",
+      "metrics": []
+    },
+    {
+      "step_number": 2,
+      "action_type": "filter",
+      "requested_action": "[Temperature gravity under ground] Filter Depth (km) between 1592.75 and 4777.25",
+      "role": "analyst",
+      "metrics": []
+    },
+    {
+      "step_number": 3,
+      "action_type": "filter",
+      "requested_action": "[Temperature gravity under ground] Also filter Temperature (K) between 2652.5 and 5120",
+      "role": "analyst",
+      "metrics": []
+    },
+    {
+      "step_number": 4,
+      "action_type": "filter",
+      "requested_action": "[Temperature gravity under ground] Also filter Accelaration of gravity (m/s2) between 5.43575 and 10.2405",
+      "role": "analyst",
+      "metrics": []
+    },
+    {
+      "step_number": 5,
+      "action_type": "navigate",
+      "requested_action": "[Temperature gravity under ground] Clear all filters",
+      "role": "analyst",
+      "metrics": []
+    }
+  ]
+}

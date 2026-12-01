@@ -1,0 +1,90 @@
+# ==============================================================================
+# Environment & Secrets (NEVER commit secrets!)
+# ==============================================================================
+.env
+.env.*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+!.env.example
+
+# ==============================================================================
+# Node / Frontend Dependencies & Builds
+# ==============================================================================
+node_modules/
+dist/
+build/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+
+# ==============================================================================
+# Python & Virtual Environments
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ==============================================================================
+# Local Database, Runtime Stores & Working Data
+# ==============================================================================
+*.sqlite
+*.sqlite3
+*.db
+source_data/
+source_store/
+spotfire_inbox/
+spotfire_outbox/
+desktop_runs/
+journey_oracle_store/
+run_oracle_store/
+oracle_store/
+journey_def_store/
+
+# Spotfire and Power BI binary dumps / models
+*.dxp
+*.sbdf
+*.pbix
+*.pbit
+
+# ==============================================================================
+# Operating System & IDE
+# ==============================================================================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.bak
+
+# ==============================================================================
+# Temporary / Scratch Files & Logs
+# ==============================================================================
+scratch/
+*.log
+*.tmp
+*.temp

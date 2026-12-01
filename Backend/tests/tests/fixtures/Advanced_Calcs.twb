@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version='18.1' source-build='2026.1.0 (20261.26.0226.1626)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <datasources>
+    <datasource caption='Orders' inline='true' name='federated.0orders0001' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='orders' name='textscan.0001'>
+            <connection class='textscan' directory='.' filename='orders.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.0001' name='orders.csv' table='[orders#csv]' type='table' />
+        <cols>
+          <map key='[Order ID]' value='[orders#csv].[Order ID]' />
+          <map key='[Order Date]' value='[orders#csv].[Order Date]' />
+          <map key='[Region]' value='[orders#csv].[Region]' />
+          <map key='[Category]' value='[orders#csv].[Category]' />
+          <map key='[Segment]' value='[orders#csv].[Segment]' />
+          <map key='[Sales]' value='[orders#csv].[Sales]' />
+          <map key='[Quantity]' value='[orders#csv].[Quantity]' />
+          <map key='[Profit]' value='[orders#csv].[Profit]' />
+        </cols>
+      </connection>
+      <column datatype='string' name='[Order ID]' role='dimension' type='nominal' />
+      <column datatype='date' name='[Order Date]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[Region]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Category]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Segment]' role='dimension' type='nominal' />
+      <column datatype='real' name='[Sales]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[Quantity]' role='measure' type='quantitative' />
+      <column datatype='real' name='[Profit]' role='measure' type='quantitative' />
+      <column caption='Consumer Sales' datatype='real' name='[Calculation_2001]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM(IF [Segment] = &apos;Consumer&apos; THEN [Sales] END)' />
+      </column>
+      <column caption='Profitable Sales' datatype='real' name='[Calculation_2002]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM(IF [Profit] &gt; 0 THEN [Sales] ELSE 0 END)' />
+      </column>
+      <column caption='Avg Regional Sales (FIXED)' datatype='real' name='[Calculation_2003]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='AVG({ FIXED [Region] : SUM([Sales]) })' />
+      </column>
+      <column caption='High Margin Sales' datatype='real' name='[Calculation_2004]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM(IF [Profit] / [Sales] &gt; 0.1 THEN [Sales] END)' />
+      </column>
+      <column caption='Selected Metric' datatype='real' name='[Calculation_2005]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='CASE [Parameters].[Parameter 2] WHEN &apos;Sales&apos; THEN [Calculation_2001] WHEN &apos;Profit&apos; THEN SUM([Profit]) END' />
+      </column>
+      <column caption='Order Sales (INCLUDE)' datatype='real' name='[Calculation_2006]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='AVG({ INCLUDE [Order ID] : SUM([Sales]) })' />
+      </column>
+      <column caption='Running Sales' datatype='real' name='[Calculation_2007]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='RUNNING_SUM(SUM([Sales]))' />
+      </column>
+      <column caption='Net Margin' datatype='real' name='[Calculation_2008]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='ZN(SUM([Profit])) / SUM([Sales])' />
+      </column>
+    </datasource>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <column caption='Top N' datatype='integer' name='[Parameter 1]' param-domain-type='range' role='measure' type='quantitative' value='2'>
+        <calculation class='tableau' formula='2' />
+        <range granularity='1' max='4' min='1' />
+      </column>
+      <column caption='Metric Selector' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;Sales&quot;'>
+        <calculation class='tableau' formula='&quot;Sales&quot;' />
+        <members>
+          <member value='&quot;Sales&quot;' />
+          <member value='&quot;Profit&quot;' />
+        </members>
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Sales by Region'>
+      <table>
+        <view>
+          <datasources><datasource caption='Orders' name='federated.0orders0001' /></datasources>
+          <datasource-dependencies datasource='federated.0orders0001'>
+            <column datatype='string' name='[Region]' role='dimension' type='nominal' />
+            <column datatype='real' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Region]' derivation='None' name='[none:Region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Sales]' derivation='Sum' name='[sum:Sales:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0orders0001].[none:Segment:nk]'>
+            <groupfilter function='member' level='[none:Segment:nk]' member='&quot;Consumer&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+        </view>
+        <panes><pane><mark class='Bar' /></pane></panes>
+        <rows>[federated.0orders0001].[none:Region:nk]</rows>
+        <cols>[federated.0orders0001].[sum:Sales:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Profit Trend'>
+      <table>
+        <view>
+          <datasources><datasource caption='Orders' name='federated.0orders0001' /></datasources>
+          <datasource-dependencies datasource='federated.0orders0001'>
+            <column datatype='date' name='[Order Date]' role='dimension' type='ordinal' />
+            <column datatype='real' name='[Profit]' role='measure' type='quantitative' />
+            <column-instance column='[Order Date]' derivation='Month-Trunc' name='[tmn:Order Date:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Profit]' derivation='Sum' name='[sum:Profit:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+        </view>
+        <panes><pane><mark class='Line' /></pane></panes>
+        <rows>[federated.0orders0001].[sum:Profit:qk]</rows>
+        <cols>[federated.0orders0001].[tmn:Order Date:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Category Mix'>
+      <table>
+        <view>
+          <datasources><datasource caption='Orders' name='federated.0orders0001' /></datasources>
+          <datasource-dependencies datasource='federated.0orders0001'>
+            <column datatype='string' name='[Category]' role='dimension' type='nominal' />
+            <column datatype='real' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Category]' derivation='None' name='[none:Category:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Sales]' derivation='Sum' name='[sum:Sales:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+        </view>
+        <panes><pane><mark class='Pie' /><encodings><color column='[federated.0orders0001].[none:Category:nk]' /><wedge-size column='[federated.0orders0001].[sum:Sales:qk]' /></encodings></pane></panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Sales Overview'>
+      <size maxheight='800' maxwidth='1200' minheight='800' minwidth='1200' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='5' name='Sales by Region' w='38000' x='0' y='1000' />
+          <zone h='98000' id='6' name='Profit Trend' w='38000' x='39000' y='1000' />
+          <zone h='98000' id='7' name='Category Mix' w='20000' x='78000' y='1000' />
+          <zone h='20000' id='8' name='Category' param='[federated.0orders0001].[none:Category:nk]' type-v2='filter' w='20000' x='80000' y='80000' />
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+</workbook>
